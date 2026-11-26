@@ -1,0 +1,71 @@
+#!name=Apple证书屏蔽验证
+#!desc=精准屏蔽 Apple p12证书验证，让已过期证书能够继续使用（Surge 版；ppq.apple.com 已改为直连）
+#!author=Salem
+#!homepage=https://github.com/salem-2007/apple-cert-block
+#!icon=https://cdn.jsdelivr.net/gh/salem-2007/apple-cert-block@main/icon.png
+#!system=ios
+#!update-url=https://raw.githubusercontent.com/XunYe666/AntiRevoke-Surge/main/AntiRevoke.sgmodule
+
+# =========================================
+# AntiRevoke - Core
+# Only blocks certificate verification
+# ppq.apple.com 已改为 DIRECT（按寻也要求）
+# =========================================
+
+[Rule]
+
+# Apple OCSP
+
+DOMAIN,ocsp.apple.com,REJECT
+
+DOMAIN,ocsp2.apple.com,REJECT
+
+
+# Apple Validation
+
+DOMAIN,valid.apple.com,REJECT
+
+DOMAIN,ppq.apple.com,DIRECT
+
+DOMAIN,ppq-ext.v.aaplimg.com,REJECT
+
+
+# Apple CRL
+
+DOMAIN,crl.apple.com,REJECT
+
+DOMAIN,certs.apple.com,REJECT
+
+
+# DigiCert
+
+DOMAIN,ocsp.digicert.com,REJECT
+
+DOMAIN,ocsp.digicert.cn,REJECT
+
+DOMAIN,crl3.digicert.com,REJECT
+
+DOMAIN,crl4.digicert.com,REJECT
+
+
+# Entrust
+
+DOMAIN,ocsp.entrust.net,REJECT
+
+DOMAIN,crl.entrust.net,REJECT
+
+
+# Sectigo / USERTrust
+
+DOMAIN,ocsp.sectigo.com,REJECT
+
+DOMAIN,crl.sectigo.com,REJECT
+
+DOMAIN,ocsp.usertrust.com,REJECT
+
+DOMAIN,crl.usertrust.com,REJECT
+
+
+[MITM]
+
+hostname = %APPEND% ocsp.apple.com, ocsp2.apple.com, valid.apple.com
